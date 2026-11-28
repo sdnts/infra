@@ -80,7 +80,6 @@ in
             ".pi/agent/extensions/editor"
             ".pi/agent/extensions/keys"
             ".pi/agent/extensions/omlx"
-            ".pi/agent/extensions/webshot"
             ".pi/agent/skills"
             ".pi/agent/APPEND_SYSTEM.md"
             ".pi/agent/keybindings.json"
