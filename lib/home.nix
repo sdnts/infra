@@ -89,6 +89,9 @@ in
 
             ".clickhouse-cli.rc"
             ".npmrc"
+
+            "Code/sgconfig.yml"
+            "Code/slopwatch"
           ]
           (path: {
             source = lib.mkDefault (
