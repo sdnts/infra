@@ -67,13 +67,13 @@ for arrow, motion in pairs({ Up = "k", Down = "j", Left = "h", Right = "l" }) do
 		local previous = vim.api.nvim_get_current_win()
 		vim.cmd.wincmd(motion)
 
-		if vim.api.nvim_get_current_win() == previous and vim.env.REX_SESSION then
+		if vim.api.nvim_get_current_win() == previous and vim.env.REX_BLOCK then
 			vim.system({
 				"rex",
 				"focus",
 				arrow:lower(),
 				"-s",
-				vim.env.REX_SESSION,
+				vim.env.REX_BLOCK,
 			})
 		end
 	end, { desc = "Focus Neovim or Rex panes" })
