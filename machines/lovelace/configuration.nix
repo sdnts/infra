@@ -37,4 +37,14 @@
     stateVersion = "26.05";
     packages = [ ];
   };
+
+  # Allow oMLX all the VRAM it wants
+  launchd.daemons.iogpu-wired-limit.serviceConfig = {
+    RunAtLoad = true;
+    ProgramArguments = [
+      "/usr/sbin/sysctl"
+      "-w"
+      "iogpu.wired_limit_mb=62259"
+    ];
+  };
 }
