@@ -16,9 +16,11 @@ vim.lsp.enable({
 	"html",
 	"jsonls",
 	"lua_ls",
+	"mdsvex",
 	"mdx_analyzer",
 	"nixd",
 	"rust_analyzer",
+	"svelte",
 	"tailwindcss",
 	"taplo",
 	"tsc",
@@ -87,5 +89,6 @@ vim.api.nvim_create_user_command(
 )
 
 vim.filetype.add({ extension = { mdx = "markdown.mdx" } })
+vim.filetype.add({ extension = { svx = "mdsvex", pfm = "mdsvex" } })
 vim.filetype.add({ extension = { zon = "zig" } })
 vim.filetype.add({ extension = { bu = "yaml" } })

@@ -49,6 +49,7 @@ in
         pkgs.nixd
         pkgs.pyright
         pkgs.rust-analyzer
+        pkgs.svelte-language-server
         pkgs.tailwindcss-language-server
         pkgs.taplo
         pkgs.typescript
