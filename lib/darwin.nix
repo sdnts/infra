@@ -51,6 +51,15 @@ in
   programs.fish.enable = lib.mkForce true;
 
   system.primaryUser = lib.mkForce "sdnts";
+
+  # # Ignore FSEvents on the nix store. This should make builds a lot faster
+  # # https://sandydoo.me/writing/2026-12-finder-on-macos-is-slowing-down-your-nix-builds/
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    mkdir -p /nix/.fseventsd
+    touch /nix/.fseventsd/ignore
+    rm -f /nix/.fseventsd/no_log
+  '';
+
   users.users.sdnts = {
     home = lib.mkForce "/Users/sdnts";
     shell = lib.mkForce pkgs.fish;
