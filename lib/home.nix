@@ -89,9 +89,7 @@ in
 
             ".clickhouse-cli.rc"
             ".npmrc"
-
-            "Code/sgconfig.yml"
-            "Code/slopwatch"
+            "sgconfig.yml"
           ]
           (path: {
             source = lib.mkDefault (
@@ -105,7 +103,18 @@ in
                 ../home + "/${path}"
             );
             recursive = lib.mkForce true;
-          });
+          })
+        // {
+          # ast-grep refuses to follow symlinks to individual files within the `ruleDirs` defined in sgconfig.yml. It
+          # will, however, follow symlinks for individual items defined in there. So instead of symlinking recursively
+          # like we do for everything else, we must symlink the directory. This is why this attribute set is separated
+          # out.
+          "slopwatch" = {
+            source = ../home/slopwatch;
+            recursive = false;
+          };
+        };
+
     };
   };
 }
