@@ -1,7 +1,7 @@
 { config, ... }:
 
 {
-  age.secrets.nginx.file = ../../../secrets/nginx.age;
+  age.secrets.acme.file = ../../../secrets/acme.age;
 
   services.prometheus.exporters.nginx = {
     enable = true;
@@ -46,7 +46,7 @@
 
         # Contains CLOUDFLARE_DNS_API_TOKEN=<token>
         # Needs Zone Edit permissions
-        environmentFile = config.age.secrets.nginx.path;
+        environmentFile = config.age.secrets.acme.path;
       };
       "lab.sdnts.dev" = {
         domain = "lab.sdnts.dev";
@@ -58,7 +58,7 @@
 
         # Contains CLOUDFLARE_DNS_API_TOKEN=<token>
         # Needs Zone Edit permissions
-        environmentFile = config.age.secrets.nginx.path;
+        environmentFile = config.age.secrets.acme.path;
       };
     };
   };
