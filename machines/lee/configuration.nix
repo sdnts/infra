@@ -13,7 +13,4 @@
     packages = [ ];
   };
 
-  services.tailscale.extraUpFlags = [
-    "--advertise-tags=tag:service"
-  ];
 }
