@@ -2,7 +2,7 @@ vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
 
 require("conform").setup({
 	formatters_by_ft = {
-		astro = { "prettier" },
+		astro = { "oxfmt" },
 		c = { "clang_format" },
 		go = { "gofmt" },
 		lua = { "stylua" },
