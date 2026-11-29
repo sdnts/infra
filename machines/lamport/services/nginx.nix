@@ -22,8 +22,11 @@
         useACMEHost = "sdnts.dev";
         forceSSL = true;
         locations."/" = {
-          proxyPass = "http://www.panthera-flops.ts.net";
+          proxyPass = "https://www.panthera-flops.ts.net";
           recommendedProxySettings = true;
+          extraConfig = ''
+            proxy_ssl_server_name on;
+          '';
         };
       };
     };

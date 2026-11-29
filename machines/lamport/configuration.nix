@@ -12,4 +12,9 @@
     stateVersion = "26.05";
     packages = [ ];
   };
+
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+  ];
 }
