@@ -24,7 +24,7 @@ in
   nixpkgs.overlays = [ inputs.copyparty.overlays.default ];
 
   # Ask age to use the host's SSH key as its identity. This is used when decrypting secrets after profile deployment
-  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  age.identityPaths = [ "/etc/age/agenix.key" ];
 
   nix = {
     settings = {

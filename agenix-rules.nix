@@ -3,11 +3,11 @@ let
 in
 {
   "secrets/acme.age".publicKeys = with identity; [
-    operators.sdnts.ssh.publicKey
-    machines.lamport.ssh.publicKey
+    machines.hopper.age.publicKey
+    machines.lamport.age.publicKey
   ];
   "secrets/grafana.age".publicKeys = with identity; [
-    operators.sdnts.ssh.publicKey
-    machines.lamport.ssh.publicKey
+    machines.hopper.age.publicKey
+    machines.lamport.age.publicKey
   ];
 }

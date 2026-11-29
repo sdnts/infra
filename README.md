@@ -32,9 +32,9 @@ nix store and symlinked out of there.
 
 All secrets are encrypted with [age](https://github.com/FiloSottile/age) and managed using [agenix](https://github.com/ryantm/agenix).
 
-`age` / `agenix` use SSH keys to encrypt and decrypt secrets. SSH keys for all operators & machines are defined in an
-[Identities file](./identity.nix). These identities are set up to be copied to the right machines. They control who can
-encrypt and / or read secrets. In general, Hopper is always included, since I create secrets using HQ's SSH key. Machines
+`age` / `agenix` use PQ-safe age keys to encrypt and decrypt secrets. Keys for all operators & machines are defined in
+an [Identities file](./identity.nix). These identities are set up to be copied to the right machines. They control who
+can encrypt and / or read secrets. In general, Hopper is always included, since I create secrets using my age key. Machines
 that receive these secrets are also included so they can read the secret during deploy-rs' profile activation. For
 example, I run ACME on the Lamport machine, so the `acme.age` secret is encrypted with both mine and Lamport's keys.
 
@@ -42,9 +42,10 @@ example, I run ACME on the Lamport machine, so the `acme.age` secret is encrypte
 
 The `agenix` CLI is installed on the `hopper` machine. As such, only my MacBook is able to create secrets:
 
-1. Define what (SSH) public keys should be used for this secret. In [agenix-rules.nix](./agenix-rules.nix), add an
-   attribute for this secret.
-2. Run `agenix -e secrets/<name>.age` to open up an editor where you can set this secret's value.
+1. Define what public keys should be used for this secret. In [agenix-rules.nix](./agenix-rules.nix), add an attribute
+   for this secret.
+2. Run `sudo agenix -i /etc/age/agenix.key -e secrets/<name>.age` to open up an editor where you can set this secret's
+   value.
 3. Define this secret in the node that wants to use it, using the `age.secrets` option in NixOS / `nix-darwin`. Ideally
    put this definition next to the service that wants to use it (for example, the `acme.age` secret is defined in
    [caddy's service module](./machines/lamport/services/caddy.nix))
