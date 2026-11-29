@@ -1,9 +1,13 @@
-{ ... }:
+{ inputs, ... }:
 {
   imports = [
+    inputs.tangled.nixosModules.knot-rs
+    inputs.tangled.nixosModules.spindle
+
     ../../lib
     ../../lib/nixos.nix
 
+    ./services/knot.nix
     ./services/rsync.nix
 
     ./hardware-configuration.nix

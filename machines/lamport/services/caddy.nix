@@ -17,6 +17,19 @@
           reverse_proxy https://www.panthera-flops.ts.net
         '';
       };
+
+      "knot.sdnts.dev" = {
+        useACMEHost = "sdnts.dev";
+        extraConfig = ''
+          reverse_proxy https://knot.panthera-flops.ts.net
+        '';
+      };
+      "spindle.sdnts.dev" = {
+        useACMEHost = "sdnts.dev";
+        extraConfig = ''
+          reverse_proxy https://spindle.panthera-flops.ts.net
+        '';
+      };
     };
   };
 

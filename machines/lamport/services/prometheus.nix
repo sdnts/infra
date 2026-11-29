@@ -24,13 +24,6 @@
           { targets = [ "turing:9100" ]; }
         ];
       }
-
-      {
-        job_name = "caddy";
-        static_configs = [
-          { targets = [ "localhost:9120" ]; }
-        ];
-      }
     ];
   };
 }
