@@ -4,12 +4,12 @@
   "hideThinkingBlock": true,
   "tuiMode": "regular",
   "enabledModels": [
-    "omlx/inkling-2-mini",
-    "openai/gpt-6.2-sol",
-    "openai/gpt-6.2-astra"
+    "omlx/inkling-2-mini:low",
+    "openai/gpt-6.2-sol:medium",
+    "openai/gpt-6.2-astra:medium"
   ],
   "defaultModel": "inkling-2-mini",
-  "defaultThikingLevel": "medium",
+  "defaultThikingLevel": "low",
   "defaultTools": [
     "+codemode"
   ]
