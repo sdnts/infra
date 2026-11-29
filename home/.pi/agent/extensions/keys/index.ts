@@ -1,7 +1,7 @@
 import { ThinkingLevel } from "@earendil-works/pi-ai";
 import { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-export default function (pi: ExtensionAPI) {
+export default function(pi: ExtensionAPI) {
   pi.registerShortcut("shift+up", {
     description: "Increase thinking level",
     handler: (ctx) => {
@@ -27,7 +27,7 @@ export default function (pi: ExtensionAPI) {
       if (ctx.thinkingLevel === undefined) return;
 
       const previousThinkingLevel: Record<ThinkingLevel | "off", ThinkingLevel> = {
-        max: "low",
+        max: "xhigh",
         xhigh: "high",
         high: "medium",
         medium: "low",
