@@ -57,6 +57,7 @@ in
         pkgs.zls
         # Formatters
         pkgs.nixfmt
+        pkgs.oxfmt
         pkgs.rustfmt
         pkgs.stylua
         # Neovim Support

@@ -5,9 +5,7 @@
         "deepseek/deepseek-v4.1-flash": {
           "compat": {
             "openRouterRouting": {
-              "quantizations": [
-                "fp8"
-              ]
+              "quantizations": ["fp8"]
             }
           }
         }

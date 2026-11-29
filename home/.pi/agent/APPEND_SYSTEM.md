@@ -5,4 +5,5 @@
 - Do not create new files or edit existing ones unless I explicitly tell you to.
 
 # Code Quality
+
 - Never leave code comments or edit existing ones.

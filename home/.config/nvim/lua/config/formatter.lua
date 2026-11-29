@@ -5,12 +5,10 @@ require("conform").setup({
 		astro = { "oxfmt" },
 		go = { "gofmt" },
 		lua = { "stylua" },
+		json = { "oxfmt" },
 		markdown = { "oxfmt" },
 		nix = { "nixfmt" },
-		ruby = { "rubocop" },
-		terraform = { "terraform_fmt" },
 		toml = { "taplo" },
-		vue = { "oxfmt" },
 		zig = { "zigfmt" },
 	},
 	format_on_save = {

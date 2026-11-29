@@ -8,9 +8,5 @@
     "openai/gpt-6.2-sol:low",
     "openai/gpt-6.2-astra:medium"
   ],
-  "defaultModel": "inkling-2-mini",
-  "defaultThikingLevel": "low",
-  "defaultTools": [
-    "+codemode"
-  ]
+  "defaultTools": ["+codemode"]
 }
