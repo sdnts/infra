@@ -17,21 +17,13 @@
     # Tailscale policies are set up to allow any tailnet member access to these services, so administrative services
     # such as Prometheus etc. are excluded. Admin services are accessed over their *.panthera-flops.ts.net addresses.
     virtualHosts = {
-      "photos.lab.sdnts.dev" = {
-        serverAliases = [ "immich.lab.sdnts.dev" ];
-        useACMEHost = "lab.sdnts.dev";
+      "sdnts.dev" = {
+        serverAliases = [ "www.sdnts.dev" ];
+        useACMEHost = "sdnts.dev";
         forceSSL = true;
         locations."/" = {
-          proxyPass = "https://immich.panthera-flops.ts.net";
-          proxyWebsockets = true;
+          proxyPass = "http://www.panthera-flops.ts.net";
           recommendedProxySettings = true;
-          extraConfig = ''
-            proxy_ssl_server_name on;
-            proxy_request_buffering off;
-            proxy_read_timeout 600s;
-            proxy_send_timeout 600s;
-            send_timeout 600s;
-          '';
         };
       };
     };
@@ -41,6 +33,18 @@
     acceptTerms = true;
     defaults.email = "acme@sdnts.dev";
     certs = {
+      "sdnts.dev" = {
+        domain = "sdnts.dev";
+        extraDomainNames = [
+          "*.sdnts.dev"
+        ];
+        group = "nginx";
+        dnsProvider = "cloudflare";
+
+        # Contains CLOUDFLARE_DNS_API_TOKEN=<token>
+        # Needs Zone Edit permissions
+        environmentFile = config.age.secrets.nginx.path;
+      };
       "lab.sdnts.dev" = {
         domain = "lab.sdnts.dev";
         extraDomainNames = [
