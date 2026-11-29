@@ -36,7 +36,7 @@ All secrets are encrypted with [age](https://github.com/FiloSottile/age) and man
 [Identities file](./identity.nix). These identities are set up to be copied to the right machines. They control who can
 encrypt and / or read secrets. In general, Hopper is always included, since I create secrets using HQ's SSH key. Machines
 that receive these secrets are also included so they can read the secret during deploy-rs' profile activation. For
-example, I run nginx on the Lamport machine, so the `nginx.age` secret is encrypted with both mine and Lamport's keys.
+example, I run ACME on the Lamport machine, so the `acme.age` secret is encrypted with both mine and Lamport's keys.
 
 ### Creating new secrets
 
@@ -45,8 +45,8 @@ The `agenix` CLI is installed on the `hopper` machine. As such, only my MacBook 
    attribute for this secret.
 2. Run `agenix -e secrets/<name>.age` to open up an editor where you can set this secret's value.
 3. Define this secret in the node that wants to use it, using the `age.secrets` option in NixOS / `nix-darwin`. Ideally
-   put this definition next to the service that wants to use it (for example, the `nginx.age` secret is defined in
-   [nginx's service module](./machines/lamport/services/nginx.nix))
+   put this definition next to the service that wants to use it (for example, the `acme.age` secret is defined in
+   [caddy's service module](./machines/lamport/services/caddy.nix))
 
 ### Updating existing secrets
 

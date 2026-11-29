@@ -8,7 +8,7 @@
     ./configuration.nix
 
     ./services/grafana.nix
-    ./services/nginx.nix
+    ./services/caddy.nix
     ./services/prometheus.nix
   ];
 

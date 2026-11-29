@@ -1,37 +1,26 @@
 { config, ... }:
 
 {
-  age.secrets.acme.file = ../../../secrets/acme.age;
-
-  services.prometheus.exporters.nginx = {
+  services.caddy = {
     enable = true;
-    port = 9113;
-  };
+    globalConfig = ''
+      metrics { per_host }
+    '';
 
-  services.nginx = {
-    enable = true;
-    clientMaxBodySize = "128m";
-
-    # Routes for services that warrant a pretty URL (*.lab.sdnts.dev). These URLs are useful when sharing with non-
-    # technical family members.
-    # Tailscale policies are set up to allow any tailnet member access to these services, so administrative services
-    # such as Prometheus etc. are excluded. Admin services are accessed over their *.panthera-flops.ts.net addresses.
+    # For Tailscale-internal services, I use service URLs (https://*.panthera-flops.ts.net).
+    # Caddy only handles requests from the public Internet.
     virtualHosts = {
       "sdnts.dev" = {
         serverAliases = [ "www.sdnts.dev" ];
         useACMEHost = "sdnts.dev";
-        forceSSL = true;
-        locations."/" = {
-          proxyPass = "https://www.panthera-flops.ts.net";
-          recommendedProxySettings = true;
-          extraConfig = ''
-            proxy_ssl_server_name on;
-          '';
-        };
+        extraConfig = ''
+          reverse_proxy https://www.panthera-flops.ts.net
+        '';
       };
     };
   };
 
+  age.secrets.acme.file = ../../../secrets/acme.age;
   security.acme = {
     acceptTerms = true;
     defaults.email = "acme@sdnts.dev";
@@ -41,7 +30,6 @@
         extraDomainNames = [
           "*.sdnts.dev"
         ];
-        group = "nginx";
         dnsProvider = "cloudflare";
 
         # Contains CLOUDFLARE_DNS_API_TOKEN=<token>
@@ -53,7 +41,6 @@
         extraDomainNames = [
           "*.lab.sdnts.dev"
         ];
-        group = "nginx";
         dnsProvider = "cloudflare";
 
         # Contains CLOUDFLARE_DNS_API_TOKEN=<token>

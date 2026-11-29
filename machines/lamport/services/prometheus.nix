@@ -11,7 +11,12 @@
 
     scrapeConfigs = [
       {
-        job_name = "node";
+        job_name = "prometheus";
+        static_configs = [ { targets = [ "localhost:9090" ]; } ];
+      }
+
+      {
+        job_name = "machine";
         static_configs = [
           { targets = [ "lovelace:9100" ]; }
           { targets = [ "lamport:9100" ]; }
@@ -21,25 +26,10 @@
       }
 
       {
-        job_name = "nginx";
+        job_name = "caddy";
         static_configs = [
-          { targets = [ "lamport:9113" ]; }
+          { targets = [ "localhost:9120" ]; }
         ];
-      }
-
-      {
-        job_name = "prometheus";
-        static_configs = [ { targets = [ "lamport:9090" ]; } ];
-      }
-
-      {
-        job_name = "grafana";
-        static_configs = [ { targets = [ "lamport:3000" ]; } ];
-      }
-
-      {
-        job_name = "jellyfin";
-        static_configs = [ { targets = [ "turing:8096" ]; } ];
       }
     ];
   };
