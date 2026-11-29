@@ -12,6 +12,8 @@ let
   homeDirectoryBehaviour = config.infra.home;
 in
 {
+  nixpkgs.overlays = [ (import ./overlays/pfm-language-server.nix) ];
+
   home-manager = {
     useGlobalPkgs = lib.mkDefault true;
     useUserPackages = lib.mkDefault true;
@@ -31,6 +33,7 @@ in
         pkgs.neovim
         pkgs.nixfmt
         pkgs.nixd
+        pkgs.pfm-language-server
         pkgs.tree-sitter
         pkgs.ripgrep
 
@@ -50,9 +53,9 @@ in
         pkgs.git
         pkgs.go
         pkgs.jujutsu
+        pkgs.rsync
         pkgs.zig
         pkgs.zoxide
-
       ];
 
       home.file =

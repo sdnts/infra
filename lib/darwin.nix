@@ -83,10 +83,10 @@ in
 
   # `home.nix` already installs a bunch of packages, so list packages here that are darwin-specific.
   home-manager.users.sdnts.home.packages = [
-
   ]
   ++ lib.optionals isServer [ ]
-  ++ lib.optionals isTTY [ pkgs.rsync ];
+  ++ lib.optionals isTTY [
+  ];
 
   services = {
     tailscale.enable = lib.mkDefault true;

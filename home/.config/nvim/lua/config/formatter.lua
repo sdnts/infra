@@ -7,6 +7,7 @@ require("conform").setup({
 		lua = { "stylua" },
 		json = { "oxfmt" },
 		markdown = { "oxfmt" },
+		mdsvex = { "oxfmt" },
 		nix = { "nixfmt" },
 		toml = { "taplo" },
 		zig = { "zigfmt" },

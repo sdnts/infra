@@ -116,6 +116,20 @@ vim.api.nvim_create_user_command(
 	{}
 )
 
+-- Tell treesitter about mdsvex
+vim.api.nvim_create_autocmd("User", {
+	pattern = "TSUpdate",
+	callback = function()
+		require("nvim-treesitter.parsers").mdsvex = {
+			install_info = {
+				url = "https://github.com/pngwn/MDsveX",
+				location = "language-tools/tree-sitter",
+				queries = "language-tools/tree-sitter/queries",
+			},
+		}
+	end,
+})
+
 vim.filetype.add({ extension = { mdx = "markdown.mdx" } })
 vim.filetype.add({ extension = { svx = "markdown" } })
 vim.filetype.add({ extension = { zon = "zig" } })
