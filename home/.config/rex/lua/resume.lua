@@ -34,3 +34,12 @@ rex.set("resume.trust.journalctl", {
 	},
 	detect = true,
 })
+
+rex.set("resume.trust.rex_forward", {
+	command = { "rex", "forward", "ssh-agent" },
+	flags = {
+		["-S"] = { "keep", values = 1 },
+		["--session"] = { "keep", values = 1 },
+	},
+	detect = true,
+})
