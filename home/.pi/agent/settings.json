@@ -5,7 +5,6 @@
   "tuiMode": "regular",
   "enabledModels": [
     "omlx/inkling-2-mini:low",
-    "omlx/qwen4-35b:low",
     "openai/gpt-6.2-sol:medium",
     "openai/gpt-6.2-astra:medium"
   ],
