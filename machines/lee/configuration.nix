@@ -12,5 +12,4 @@
     stateVersion = "26.05";
     packages = [ ];
   };
-
 }

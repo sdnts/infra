@@ -38,7 +38,7 @@
     packages = [ ];
   };
 
-  # Allow oMLX all the VRAM it wants
+  # Allow oMLX access to all the VRAM it wants
   launchd.daemons.iogpu-wired-limit.serviceConfig = {
     RunAtLoad = true;
     ProgramArguments = [
