@@ -5,5 +5,4 @@
 - Do not create new files or edit existing ones unless I explicitly tell you to.
 
 # Code Quality
-- After every edit, run `ast-grep scan` to ensure code quality for all changes is maintained.
 - Never leave code comments or edit existing ones.
