@@ -81,7 +81,7 @@ in
 
   ]
   ++ lib.optionals isServer [ ]
-  ++ lib.optionals isTTY [ ];
+  ++ lib.optionals isTTY [ pkgs.rsync ];
 
   services = {
     tailscale.enable = lib.mkDefault true;

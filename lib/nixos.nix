@@ -68,7 +68,7 @@ in
 
   ]
   ++ lib.optionals isServer [ pkgs.nethogs ]
-  ++ lib.optionals isTTY [ ];
+  ++ lib.optionals isTTY [ pkgs.rsync ];
 
   services = {
     # SSH access is controlled by Tailscale
