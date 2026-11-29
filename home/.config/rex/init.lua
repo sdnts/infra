@@ -132,3 +132,9 @@ rex.set("resume.trust.nvim_with_file", {
 	},
 	detect = true,
 })
+
+rex.set("resume.trust.pnpm", {
+	command = { "pnpm", "run", "dev" },
+	flags = {},
+	detect = true,
+})
