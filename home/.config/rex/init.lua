@@ -138,3 +138,16 @@ rex.set("resume.trust.pnpm", {
 	flags = {},
 	detect = true,
 })
+
+rex.set("resume.trust.journalctl", {
+	command = { "journalctl" },
+	flags = {
+		["-f"] = "keep",
+		["-x"] = "keep",
+		["-e"] = "keep",
+		["-u"] = { "keep", values = 1 },
+		["-xeu"] = { "keep", values = 1 },
+		["-fu"] = { "keep", values = 1 },
+	},
+	detect = true,
+})
