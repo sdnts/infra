@@ -14,14 +14,11 @@ in
 {
   imports = [
     inputs.agenix.nixosModules.default
-    inputs.copyparty.nixosModules.default
     inputs.disko.nixosModules.default
     inputs.home-manager.nixosModules.default
     inputs.nixos-facter-modules.nixosModules.facter
     inputs.rex.nixosModules.default
   ];
-
-  nixpkgs.overlays = [ inputs.copyparty.overlays.default ];
 
   # Ask age to use the host's SSH key as its identity. This is used when decrypting secrets after profile deployment
   age.identityPaths = [ "/etc/age/agenix.key" ];

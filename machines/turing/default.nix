@@ -1,6 +1,8 @@
-{ ... }:
+{ inputs, ... }:
 {
   imports = [
+    inputs.copyparty.nixosModules.default
+
     ../../lib
     ../../lib/nixos.nix
 
@@ -13,6 +15,8 @@
     ./services/mealie.nix
     ./services/zfs.nix
   ];
+
+  nixpkgs.overlays = [ inputs.copyparty.overlays.default ];
 
   infra.roles = [ "server" ];
   infra.home = "copy";
