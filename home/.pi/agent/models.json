@@ -1,5 +1,20 @@
 {
   "providers": {
+    "omlx": {
+      "modelOverrides": {
+        "qwen4-35b": {
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "high",
+            "high": null,
+            "xhigh": "xhigh",
+            "max": null
+          }
+        }
+      }
+    },
     "openrouter": {
       "modelOverrides": {
         "deepseek/deepseek-v4.1-flash": {

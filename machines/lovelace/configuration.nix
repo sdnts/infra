@@ -24,7 +24,10 @@
     brews = [
       {
         name = "jundot/omlx/omlx";
-        args = [ "with-custom-kernel" ];
+        args = [
+          "with-custom-kernel"
+          "with-grammar"
+        ];
         start_service = true;
         restart_service = "changed";
       }
