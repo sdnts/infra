@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "quietStartup": true,
   "hideThinkingBlock": true,
   "tuiMode": "regular",
@@ -8,5 +8,7 @@
     "openai/gpt-6.2-sol:low",
     "openai/gpt-6.2-astra:medium"
   ],
-  "defaultTools": ["+codemode"]
+  "defaultTools": [
+    "+codemode"
+  ]
 }

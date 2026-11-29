@@ -10,7 +10,7 @@ type OmlxModel = {
   max_tokens: number;
 };
 
-export default function (pi: ExtensionAPI) {
+export default function(pi: ExtensionAPI) {
   pi.registerProvider(
     createProvider({
       id: "omlx",
