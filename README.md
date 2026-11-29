@@ -41,6 +41,7 @@ example, I run ACME on the Lamport machine, so the `acme.age` secret is encrypte
 ### Creating new secrets
 
 The `agenix` CLI is installed on the `hopper` machine. As such, only my MacBook is able to create secrets:
+
 1. Define what (SSH) public keys should be used for this secret. In [agenix-rules.nix](./agenix-rules.nix), add an
    attribute for this secret.
 2. Run `agenix -e secrets/<name>.age` to open up an editor where you can set this secret's value.

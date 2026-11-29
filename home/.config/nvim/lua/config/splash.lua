@@ -50,4 +50,8 @@ require("mini.starter").setup({
 	-- Replace the default hooks: dropping `adding_bullet` keeps the dummy
 	-- item from rendering as "░ ", while `aligning` keeps it centered.
 	content_hooks = { require("mini.starter").gen_hook.aligning("center", "center") },
+
+	-- Stop opening up the splash screen by default. Resession will attempt to open up the previous session and fall back
+	-- to mini-started if it doesn't exist.
+	autoopen = false,
 })
