@@ -31,10 +31,12 @@ in
       ++ lib.optionals isServer [ ]
       ++ lib.optionals isTTY [
         pkgs.cargo
+        pkgs.clippy
         pkgs.hexyl
         pkgs.git
         pkgs.jujutsu
         pkgs.nodejs
+        pkgs.rustc
         pkgs.zig
         pkgs.zoxide
 
@@ -46,6 +48,7 @@ in
         pkgs.lua-language-server
         pkgs.nixd
         pkgs.pyright
+        pkgs.rust-analyzer
         pkgs.tailwindcss-language-server
         pkgs.taplo
         pkgs.typescript
@@ -54,6 +57,7 @@ in
         pkgs.zls
         # Formatters
         pkgs.nixfmt
+        pkgs.rustfmt
         pkgs.stylua
         # Neovim Support
         pkgs.tree-sitter
