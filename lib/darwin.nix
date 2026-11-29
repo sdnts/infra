@@ -67,13 +67,18 @@ in
 
     ]
     ++ lib.optionals isServer [ ]
-    ++ lib.optionals isTTY [ "ast-grep" ];
+    ++ lib.optionals isTTY [ ];
 
     casks = [
 
     ]
     ++ lib.optionals isServer [ ]
     ++ lib.optionals isTTY [ ];
+
+    onActivation = {
+      autoUpdate = lib.mkDefault true;
+      upgrade = lib.mkDefault true;
+    };
   };
 
   # `home.nix` already installs a bunch of packages, so list packages here that are darwin-specific.
