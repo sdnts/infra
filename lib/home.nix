@@ -12,9 +12,6 @@ let
   homeDirectoryBehaviour = config.infra.home;
 in
 {
-  age.secrets = {
-  };
-
   home-manager = {
     useGlobalPkgs = lib.mkDefault true;
     useUserPackages = lib.mkDefault true;
@@ -30,44 +27,32 @@ in
       ]
       ++ lib.optionals isServer [ ]
       ++ lib.optionals isTTY [
-        pkgs.cargo
-        pkgs.clippy
-        pkgs.hexyl
-        pkgs.git
-        pkgs.jujutsu
-        pkgs.nodejs
-        pkgs.rustc
-        pkgs.zig
-        pkgs.zoxide
-
+        # Neovim
         pkgs.neovim
-        # Language Servers
-        pkgs.astro-language-server
-        pkgs.fish-lsp
-        pkgs.gopls
-        pkgs.lua-language-server
-        pkgs.nixd
-        pkgs.pyright
-        pkgs.rust-analyzer
-        pkgs.svelte-language-server
-        pkgs.tailwindcss-language-server
-        pkgs.taplo
-        pkgs.typescript
-        pkgs.vscode-langservers-extracted
-        pkgs.yaml-language-server
-        pkgs.zls
-        # Formatters
         pkgs.nixfmt
-        pkgs.oxfmt
-        pkgs.rustfmt
-        pkgs.stylua
-        # Neovim Support
+        pkgs.nixd
         pkgs.tree-sitter
         pkgs.ripgrep
 
+        # Pi
         pkgs.nodejs
         pkgs.pnpm
         inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+        # Rust
+        pkgs.cargo
+        pkgs.clippy
+        pkgs.rustc
+        pkgs.rustfmt
+
+        # Misc
+        pkgs.hexyl
+        pkgs.git
+        pkgs.go
+        pkgs.jujutsu
+        pkgs.zig
+        pkgs.zoxide
+
       ];
 
       home.file =

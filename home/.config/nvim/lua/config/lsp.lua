@@ -2,12 +2,35 @@
 -- Plugins --
 -------------
 
-vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
-require("nvim-treesitter").install("all")
+vim.pack.add({
+	"https://github.com/mason-org/mason.nvim",
+	"https://github.com/neovim/nvim-lspconfig",
+	"https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim",
+})
 
-vim.pack.add({ "https://github.com/b0o/schemastore.nvim" })
-
-vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
+require("mason").setup({ PATH = "append" })
+require("mason-tool-installer").setup({
+	ensure_installed = {
+		"astro-language-server",
+		"css-lsp",
+		"eslint-lsp",
+		"fish-lsp",
+		"gopls",
+		"html-lsp",
+		"json-lsp",
+		"lua-language-server",
+		"mdx-analyzer",
+		"oxfmt",
+		"rust-analyzer",
+		"stylua",
+		"svelte-language-server",
+		"tailwindcss-language-server",
+		"taplo",
+		"tsc",
+		"yaml-language-server",
+		"zls",
+	},
+})
 
 vim.lsp.enable({
 	"astro",
@@ -27,6 +50,11 @@ vim.lsp.enable({
 	"yamlls",
 	"zls",
 })
+
+vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
+require("nvim-treesitter").install("all")
+
+vim.pack.add({ "https://github.com/b0o/schemastore.nvim" })
 
 vim.pack.add({ "https://github.com/saghen/blink.lib", "https://github.com/saghen/blink.cmp" })
 local cmp = require("blink.cmp")
@@ -89,6 +117,6 @@ vim.api.nvim_create_user_command(
 )
 
 vim.filetype.add({ extension = { mdx = "markdown.mdx" } })
-vim.filetype.add({ extension = { svx = "mdsvex", pfm = "mdsvex" } })
+vim.filetype.add({ extension = { svx = "markdown" } })
 vim.filetype.add({ extension = { zon = "zig" } })
 vim.filetype.add({ extension = { bu = "yaml" } })
