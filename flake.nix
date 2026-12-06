@@ -71,7 +71,7 @@
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    tangled.url = "git+https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is";
+    tangled.url = "git+https://tangled.org/tangled.org/core";
   };
 
   # `outputs` declare what this flake builds. It is a Nix function that gets all inputs as arguments, and it is expected
