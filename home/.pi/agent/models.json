@@ -2,14 +2,14 @@
   "providers": {
     "omlx": {
       "modelOverrides": {
-        "qwen4-35b": {
+        "qwen-4-35b": {
           "thinkingLevelMap": {
             "off": null,
             "minimal": null,
             "low": "low",
-            "medium": "high",
-            "high": null,
-            "xhigh": "xhigh",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": null,
             "max": null
           }
         }
