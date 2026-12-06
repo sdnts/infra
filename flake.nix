@@ -44,7 +44,7 @@
     # branches contain battle-tested versions of packages.
     # Most hobbyists tend to use the `nixos-unstable` branch to get the latest versions of packages. More serious
     # production use-cases might warrant using the "stable" channel instead.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     # Some packages decide to not publish to nixpkgs, or maintain their own flake that builds absolute latest version.
     # The size and centralization of the nixpkgs repo makes this option attractive.
