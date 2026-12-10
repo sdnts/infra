@@ -38,7 +38,8 @@ vim.cmd.colorscheme("everforest")
 vim.g.mapleader = " "
 
 -- :keymap:tabs
-vim.keymap.set("n", "<D-t>", ":tabnew<CR>", { desc = "Create tab" })
+vim.keymap.set("n", "<Leader>tt", ":tabnew<CR>", { desc = "Create tab" })
+vim.keymap.set("n", "<Leader>tx", ":tabclose<CR>", { desc = "Close tab" })
 vim.keymap.set("n", "<Leader>tn", ":tabnext<CR>", { desc = "Go to next tab" })
 vim.keymap.set("n", "<Leader>tp", ":tabprevious<CR>", { desc = "Go to previous tab" })
 
