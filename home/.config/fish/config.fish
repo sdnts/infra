@@ -10,7 +10,7 @@ set -gx ZIG_BUILD_ERROR_STYLE minimal_clear
 # Force rex to forward the 1Password SSH agent when running `rex forward ssh-agent`
 set -gx SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
-fish_add_path /opt/homebrew/bin
+fish_add_path --move /opt/homebrew/bin
 fish_add_path $HOME/.local/bin
 
 abbr -a ls eza
