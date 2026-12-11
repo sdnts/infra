@@ -14,6 +14,7 @@ in
 {
   imports = [
     inputs.agenix.nixosModules.default
+    inputs.determinate.nixosModules.default
     inputs.disko.nixosModules.default
     inputs.home-manager.nixosModules.default
     inputs.nixos-facter-modules.nixosModules.facter
@@ -25,18 +26,8 @@ in
 
   nix = {
     settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
       download-buffer-size = lib.mkDefault 536870912;
       warn-dirty = lib.mkDefault false;
-    };
-    optimise.automatic = lib.mkDefault true;
-    gc = {
-      options = lib.mkDefault "--delete-older-than 14d";
-      automatic = lib.mkDefault true;
-      dates = lib.mkDefault "weekly";
     };
   };
 
@@ -83,7 +74,5 @@ in
       extraSetFlags = [ "--ssh" ];
       extraUpFlags = [ "--advertise-tags=tag:rex" ];
     };
-
-    prometheus.exporters.node.enable = lib.mkForce true;
   };
 }

@@ -16,32 +16,18 @@ in
 {
   imports = [
     inputs.agenix.darwinModules.default
+    inputs.determinate.darwinModules.default
     inputs.home-manager.darwinModules.default
   ];
 
   # Ask age to use the host's SSH key as its identity. This is used when decrypting secrets after profile deployment
   age.identityPaths = [ "/etc/age/agenix.key" ];
 
-  nix = {
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
+  determinateNix = {
+    enable = true;
+    customSettings = {
       download-buffer-size = lib.mkDefault 536870912;
       warn-dirty = lib.mkDefault false;
-    };
-    optimise.automatic = lib.mkDefault true;
-    gc = {
-      automatic = lib.mkDefault true;
-      options = lib.mkDefault "--delete-older-than 14d";
-      interval = [
-        {
-          Weekday = lib.mkDefault 3;
-          Hour = lib.mkDefault 2;
-          Minute = lib.mkDefault 10;
-        }
-      ];
     };
   };
 
@@ -49,8 +35,8 @@ in
 
   system.primaryUser = lib.mkForce "sdnts";
 
-  # # Ignore FSEvents on the nix store. This should make builds a lot faster
-  # # https://sandydoo.me/writing/2026-12-finder-on-macos-is-slowing-down-your-nix-builds/
+  # Ignore FSEvents on the nix store. This should make builds a lot faster
+  # https://sandydoo.me/writing/2026-12-finder-on-macos-is-slowing-down-your-nix-builds/
   system.activationScripts.postActivation.text = lib.mkAfter ''
     mkdir -p /nix/.fseventsd
     touch /nix/.fseventsd/ignore
@@ -70,13 +56,12 @@ in
     enable = lib.mkDefault true;
 
     brews = [
-
+      "openssh"
     ]
     ++ lib.optionals isServer [ ]
     ++ lib.optionals isTTY [ ];
 
     casks = [
-
     ]
     ++ lib.optionals isServer [ ]
     ++ lib.optionals isTTY [ ];
@@ -114,7 +99,5 @@ in
         PermitRootLogin prohibit-password
       '';
     };
-
-    prometheus.exporters.node.enable = lib.mkDefault true;
   };
 }
