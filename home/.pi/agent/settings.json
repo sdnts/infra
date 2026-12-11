@@ -1,13 +1,16 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "quietStartup": true,
   "hideThinkingBlock": true,
   "tuiMode": "regular",
   "enabledModels": [
     "omlx/inkling-2-mini:low",
     "omlx/qwen-4:low",
+    "omlx/flint",
     "openai/gpt-6.2-sol:medium",
-    "openai/gpt-6.2-astra:medium"
+    "openai/gpt-6.3-astra:medium"
   ],
-  "defaultTools": ["+codemode"]
+  "defaultTools": [
+    "+codemode"
+  ]
 }
