@@ -9,8 +9,7 @@
     enable = true;
     settings = {
       globalSection = {
-        # address = "127.0.0.1";
-        address = "0.0.0.0";
+        address = "127.0.0.1";
       };
       sections = {
         www = {
@@ -26,11 +25,4 @@
   systemd.tmpfiles.rules = [
     "d /var/www/www 0755 rsync rsync -"
   ];
-
-  services.tailscale.serve = {
-    enable = true;
-    services = {
-      rsync.endpoints."tcp:873" = "tcp://127.0.0.1:873";
-    };
-  };
 }
