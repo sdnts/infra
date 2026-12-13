@@ -3,6 +3,7 @@ vim.pack.add({ "https://github.com/stevearc/conform.nvim" })
 require("conform").setup({
 	formatters_by_ft = {
 		astro = { "oxfmt" },
+		css = { "oxfmt" },
 		go = { "gofmt" },
 		lua = { "stylua" },
 		json = { "oxfmt" },
