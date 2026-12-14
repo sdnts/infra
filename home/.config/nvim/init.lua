@@ -11,6 +11,7 @@ vim.opt.relativenumber = false
 vim.opt.number = true
 vim.opt.spell = false
 vim.opt.signcolumn = "no"
+vim.opt.splitkeep = "cursor" -- Center splits around the cursor (instead of what's shown on the screen)
 vim.opt.wrap = false
 vim.opt.colorcolumn = "120"
 vim.opt.termguicolors = true
