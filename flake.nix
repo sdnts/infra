@@ -49,6 +49,7 @@
     # Some packages decide to not publish to nixpkgs, or maintain their own flake that builds absolute latest version.
     # The size and centralization of the nixpkgs repo makes this option attractive.
     agenix.url = "github:ryantm/agenix";
+    atuin.url = "github:atuinsh/atuin";
     copyparty.url = "github:9001/copyparty";
     darwin = {
       # This input is a little more special. In addition to the `url`, it also says that this flake should not bring in

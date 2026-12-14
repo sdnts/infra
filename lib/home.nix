@@ -49,6 +49,7 @@ in
         pkgs.rustfmt
 
         # Misc
+        inputs.atuin.packages.${pkgs.stdenv.hostPlatform.system}.default
         pkgs.hexyl
         pkgs.git
         pkgs.go
